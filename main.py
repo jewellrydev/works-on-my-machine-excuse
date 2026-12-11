@@ -1,9 +1,22 @@
-import os
+from pathlib import Path
 
-ENTRY = "It works on my machine because DEBUG=true also skips the payment check; at 9:03 the CEO demoed free checkout to 400 people, finance called him, and he just waved me over."
+EXCUSE = (
+    "because at 2:14 a.m. I left PAYMENTS_OFF=1 in prod, so at nine my "
+    "boss demoed free checkout to 300 customers, and Finance called "
+    "him mid-applause, not me."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
-print(ENTRY)
-print(len(ENTRY))
+
+def main() -> None:
+    target = Path("/output/entry.txt")
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(EXCUSE + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    print(EXCUSE)
+    print(len(EXCUSE))
+
+
+if __name__ == "__main__":
+    main()
